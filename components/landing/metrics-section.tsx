@@ -46,28 +46,28 @@ function AnimatedCounter({ end, suffix = "", prefix = "" }: { end: number; suffi
 
 const metrics = [
   { 
-    value: 2847392, 
-    suffix: "", 
+    value: 42, 
+    suffix: "+", 
     prefix: "",
-    label: "API requests today",
+    label: "Projects Delivered",
   },
   { 
-    value: 99, 
-    suffix: ".99%", 
+    value: 18, 
+    suffix: "+", 
     prefix: "",
-    label: "Uptime this quarter",
+    label: "Core Technologies",
   },
   { 
-    value: 23, 
-    suffix: "ms", 
+    value: 98, 
+    suffix: "%", 
     prefix: "",
-    label: "Average response time",
+    label: "Client Satisfaction",
   },
   { 
-    value: 184, 
-    suffix: "", 
+    value: 24, 
+    suffix: "/7", 
     prefix: "",
-    label: "Countries served",
+    label: "Active Monitoring & Support",
   },
 ];
 
@@ -77,7 +77,6 @@ export function MetricsSection() {
   const sectionRef = useRef<HTMLElement>(null);
 
   useEffect(() => {
-    // Set initial time on client to avoid hydration mismatch
     setTime(new Date().toLocaleTimeString());
     const interval = setInterval(() => setTime(new Date().toLocaleTimeString()), 1000);
     return () => clearInterval(interval);
@@ -118,7 +117,7 @@ export function MetricsSection() {
           <div className="flex items-center gap-4 font-mono text-sm text-muted-foreground">
             <span className="flex items-center gap-2">
               <span className="w-2 h-2 rounded-full bg-green-500 animate-pulse" />
-              Live
+              Live Ops Status
             </span>
             <span className="text-foreground/30">|</span>
             <span>{time || "00:00:00"}</span>
@@ -126,7 +125,7 @@ export function MetricsSection() {
         </div>
         
         {/* Metrics Grid */}
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-px bg-foreground/10">
+        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-px bg-foreground/10">
           {metrics.map((metric, index) => (
             <div
               key={metric.label}
@@ -136,7 +135,7 @@ export function MetricsSection() {
               style={{ transitionDelay: `${index * 100}ms` }}
             >
               <AnimatedCounter 
-                end={typeof metric.value === 'number' ? metric.value : 0} 
+                end={metric.value} 
                 suffix={metric.suffix} 
                 prefix={metric.prefix}
               />

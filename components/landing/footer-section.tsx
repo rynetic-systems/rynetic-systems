@@ -4,35 +4,37 @@ import { ArrowUpRight } from "lucide-react";
 import { AnimatedWave } from "./animated-wave";
 
 const footerLinks = {
-  Product: [
-    { name: "Features", href: "#features" },
-    { name: "How it works", href: "#how-it-works" },
-    { name: "Pricing", href: "#pricing" },
-    { name: "Integrations", href: "#integrations" },
+  Services: [
+    { name: "Custom Software", href: "#features" },
+    { name: "AI Solutions", href: "#features" },
+    { name: "Web Development", href: "#features" },
+    { name: "Mobile Apps", href: "#features" },
+    { name: "Cloud & DevOps", href: "#features" },
+    { name: "UI/UX Design", href: "#features" },
   ],
-  Developers: [
-    { name: "Documentation", href: "#developers" },
-    { name: "API Reference", href: "#" },
-    { name: "SDK", href: "#developers" },
-    { name: "Status", href: "#" },
+  Portfolio: [
+    { name: "FinPilot AI", href: "#portfolio" },
+    { name: "KrishiAI", href: "#portfolio" },
+    { name: "ERP System", href: "#portfolio" },
+    { name: "AI Recruitment", href: "#portfolio" },
   ],
   Company: [
-    { name: "About", href: "#" },
-    { name: "Blog", href: "#" },
+    { name: "About Us", href: "#about" },
+    { name: "Process", href: "#how-it-works" },
     { name: "Careers", href: "#", badge: "Hiring" },
-    { name: "Contact", href: "#" },
+    { name: "Contact", href: "#contact" },
   ],
   Legal: [
-    { name: "Privacy", href: "#" },
-    { name: "Terms", href: "#" },
-    { name: "Security", href: "#security" },
+    { name: "Privacy Policy", href: "#" },
+    { name: "Terms of Service", href: "#" },
+    { name: "Security Compliance", href: "#security" },
   ],
 };
 
 const socialLinks = [
   { name: "Twitter", href: "#" },
-  { name: "GitHub", href: "#" },
-  { name: "LinkedIn", href: "#" },
+  { name: "GitHub", href: "https://github.com" },
+  { name: "LinkedIn", href: "https://linkedin.com" },
 ];
 
 export function FooterSection() {
@@ -50,12 +52,12 @@ export function FooterSection() {
             {/* Brand Column */}
             <div className="col-span-2">
               <a href="#" className="inline-flex items-center gap-2 mb-6">
-                <span className="text-2xl font-display">Optimus</span>
+                <span className="text-2xl font-display">Rynetic Systems</span>
                 <span className="text-xs text-muted-foreground font-mono">TM</span>
               </a>
 
               <p className="text-muted-foreground leading-relaxed mb-8 max-w-xs">
-                The platform for teams who ship. Build, deploy, and scale with unprecedented velocity.
+                Rynetic Systems builds modern software, AI solutions, enterprise platforms, and cloud-native applications engineered for performance, security, and long-term scalability.
               </p>
 
               {/* Social Links */}
@@ -102,13 +104,13 @@ export function FooterSection() {
         {/* Bottom Bar */}
         <div className="py-8 border-t border-foreground/10 flex flex-col md:flex-row items-center justify-between gap-4">
           <p className="text-sm text-muted-foreground">
-            2025 Optimus. All rights reserved.
+            &copy; 2026 Rynetic Systems. All rights reserved.
           </p>
 
           <div className="flex items-center gap-4 text-sm text-muted-foreground">
             <span className="flex items-center gap-2">
               <span className="w-2 h-2 rounded-full bg-green-500" />
-              All systems operational
+              ALL SYSTEMS OPERATIONAL // UPTIME 99.99%
             </span>
           </div>
         </div>

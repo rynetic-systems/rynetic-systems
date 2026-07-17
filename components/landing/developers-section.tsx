@@ -6,32 +6,29 @@ import { Copy, Check } from "lucide-react";
 const codeExamples = [
   {
     label: "Install",
-    code: `npm install @optimus/sdk
+    code: `npm install @rynetic/sdk
 
 # or
-yarn add @optimus/sdk
-pnpm add @optimus/sdk`,
+yarn add @rynetic/sdk
+pnpm add @rynetic/sdk`,
   },
   {
     label: "Initialize",
-    code: `import { Optimus } from '@optimus/sdk'
+    code: `import { Rynetic } from '@rynetic/sdk'
 
-const optimus = new Optimus({
-  apiKey: process.env.OPTIMUS_KEY
+const rynetic = new Rynetic({
+  apiKey: process.env.RYNETIC_API_KEY
 })`,
   },
   {
-    label: "Deploy",
-    code: `const app = await optimus.deploy({
-  name: 'my-app',
-  region: 'auto',
-  scaling: {
-    min: 1,
-    max: 100
-  }
+    label: "Integrate",
+    code: `const integration = await rynetic.connect({
+  service: 'finance-copilot',
+  features: ['llm-chat', 'data-sync'],
+  security: 'hipaa-compliant'
 })
 
-console.log('Live at:', app.url)`,
+console.log('API Endpoint active at:', integration.endpoint)`,
   },
 ];
 
@@ -107,7 +104,7 @@ export function DevelopersSection() {
   }, []);
 
   return (
-    <section id="developers" ref={sectionRef} className="relative py-24 lg:py-32 overflow-hidden">
+    <section id="developers" ref={sectionRef} className="relative py-24 lg:py-32 overflow-hidden border-t border-foreground/10">
       <style dangerouslySetInnerHTML={{ __html: codeAnimationStyles }} />
       <div className="max-w-[1400px] mx-auto px-6 lg:px-12">
         <div className="grid lg:grid-cols-2 gap-16 lg:gap-24 items-start">
@@ -119,7 +116,7 @@ export function DevelopersSection() {
           >
             <span className="inline-flex items-center gap-3 text-sm font-mono text-muted-foreground mb-6">
               <span className="w-8 h-px bg-foreground/30" />
-              For developers
+              For Developers
             </span>
             <h2 className="text-4xl lg:text-6xl font-display tracking-tight mb-8">
               Built by devs.
@@ -127,8 +124,7 @@ export function DevelopersSection() {
               <span className="text-muted-foreground">For devs.</span>
             </h2>
             <p className="text-xl text-muted-foreground mb-12 leading-relaxed">
-              A thoughtfully designed SDK that gets out of your way. 
-              Ship faster with intuitive APIs and exceptional documentation.
+              A thoughtfully designed SDK and clean microservices that get out of your way. Ship faster with intuitive APIs and exceptional documentation frameworks designed by Rynetic Systems.
             </p>
             
             {/* Features */}
@@ -154,7 +150,7 @@ export function DevelopersSection() {
               isVisible ? "opacity-100 translate-x-0" : "opacity-0 translate-x-8"
             }`}
           >
-            <div className="border border-foreground/10">
+            <div className="border border-foreground/10 bg-background">
               {/* Tabs */}
               <div className="flex items-center border-b border-foreground/10">
                 {codeExamples.map((example, idx) => (
@@ -219,12 +215,12 @@ export function DevelopersSection() {
             
             {/* Links */}
             <div className="mt-6 flex items-center gap-6 text-sm">
-              <a href="#" className="text-foreground hover:underline underline-offset-4">
-                Read the docs
+              <a href="#contact" className="text-foreground hover:underline underline-offset-4">
+                Request API Access
               </a>
               <span className="text-foreground/20">|</span>
               <a href="#" className="text-muted-foreground hover:text-foreground">
-                View on GitHub
+                View GitHub Repos
               </a>
             </div>
           </div>

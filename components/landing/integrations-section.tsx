@@ -3,18 +3,34 @@
 import { useEffect, useState, useRef } from "react";
 
 const integrations = [
-  { name: "GitHub", category: "Version Control" },
-  { name: "Slack", category: "Communication" },
-  { name: "Stripe", category: "Payments" },
-  { name: "PostgreSQL", category: "Database" },
-  { name: "Redis", category: "Cache" },
-  { name: "AWS", category: "Cloud" },
+  // Frontend
+  { name: "React", category: "Frontend" },
+  { name: "Next.js", category: "Frontend" },
+  { name: "TypeScript", category: "Frontend" },
+  { name: "Tailwind CSS", category: "Frontend" },
+  { name: "React Native", category: "Frontend" },
+  // Backend
+  { name: "Node.js", category: "Backend" },
+  { name: "Python", category: "Backend" },
+  { name: "FastAPI", category: "Backend" },
+  { name: "Express", category: "Backend" },
+  { name: "Java", category: "Backend" },
+  // Databases
   { name: "MongoDB", category: "Database" },
-  { name: "Vercel", category: "Hosting" },
-  { name: "Figma", category: "Design" },
-  { name: "Linear", category: "Project Management" },
-  { name: "Notion", category: "Documentation" },
-  { name: "OpenAI", category: "AI/ML" },
+  { name: "PostgreSQL", category: "Database" },
+  { name: "MySQL", category: "Database" },
+  { name: "Firebase", category: "Database" },
+  // Cloud
+  { name: "AWS", category: "Cloud & DevOps" },
+  { name: "Azure", category: "Cloud & DevOps" },
+  { name: "Docker", category: "Cloud & DevOps" },
+  { name: "Kubernetes", category: "Cloud & DevOps" },
+  // AI
+  { name: "OpenAI", category: "Artificial Intelligence" },
+  { name: "LangChain", category: "Artificial Intelligence" },
+  { name: "Ollama", category: "Artificial Intelligence" },
+  { name: "TensorFlow", category: "Artificial Intelligence" },
+  { name: "PyTorch", category: "Artificial Intelligence" }
 ];
 
 export function IntegrationsSection() {
@@ -34,7 +50,7 @@ export function IntegrationsSection() {
   }, []);
 
   return (
-    <section id="integrations" ref={sectionRef} className="relative py-24 lg:py-32 overflow-hidden">
+    <section id="technologies" ref={sectionRef} className="relative py-24 lg:py-32 overflow-hidden border-t border-foreground/10">
       <div className="max-w-[1400px] mx-auto px-6 lg:px-12">
         {/* Header */}
         <div
@@ -44,16 +60,14 @@ export function IntegrationsSection() {
         >
           <span className="inline-flex items-center gap-3 text-sm font-mono text-muted-foreground mb-6">
             <span className="w-8 h-px bg-foreground/30" />
-            Integrations
+            Technologies
             <span className="w-8 h-px bg-foreground/30" />
           </span>
           <h2 className="text-4xl lg:text-6xl font-display tracking-tight mb-6">
-            Works with everything
-            <br />
-            you already use.
+            Our Core Technology Stack.
           </h2>
           <p className="text-xl text-muted-foreground">
-            200+ pre-built integrations. Connect your entire stack in minutes.
+            Modern languages, reliable database systems, cloud infrastructure, and AI engineering frameworks.
           </p>
         </div>
 
@@ -64,9 +78,9 @@ export function IntegrationsSection() {
         <div className="flex gap-6 marquee">
           {[...Array(2)].map((_, setIndex) => (
             <div key={setIndex} className="flex gap-6 shrink-0">
-              {integrations.map((integration) => (
+              {integrations.map((integration, idx) => (
                 <div
-                  key={`${integration.name}-${setIndex}`}
+                  key={`${integration.name}-${setIndex}-${idx}`}
                   className="shrink-0 px-8 py-6 border border-foreground/10 hover:border-foreground/30 hover:bg-foreground/[0.02] transition-all duration-300 group"
                 >
                   <div className="text-lg font-medium group-hover:translate-x-1 transition-transform">
@@ -85,9 +99,9 @@ export function IntegrationsSection() {
         <div className="flex gap-6 marquee-reverse">
           {[...Array(2)].map((_, setIndex) => (
             <div key={setIndex} className="flex gap-6 shrink-0">
-              {[...integrations].reverse().map((integration) => (
+              {[...integrations].reverse().map((integration, idx) => (
                 <div
-                  key={`${integration.name}-reverse-${setIndex}`}
+                  key={`${integration.name}-reverse-${setIndex}-${idx}`}
                   className="shrink-0 px-8 py-6 border border-foreground/10 hover:border-foreground/30 hover:bg-foreground/[0.02] transition-all duration-300 group"
                 >
                   <div className="text-lg font-medium group-hover:translate-x-1 transition-transform">

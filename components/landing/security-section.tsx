@@ -64,8 +64,7 @@ export function SecuritySection() {
               non-negotiable.
             </h2>
             <p className="text-xl text-muted-foreground leading-relaxed mb-12">
-              Enterprise-grade security isn&apos;t optional. It&apos;s built into every layer 
-              of our platform, from infrastructure to application.
+              Enterprise-grade security isn&apos;t optional. It&apos;s built into every software system we architect and every line of code we deliver.
             </p>
 
             {/* Certifications */}

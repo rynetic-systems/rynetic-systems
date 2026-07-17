@@ -4,32 +4,32 @@ import { useEffect, useState } from "react";
 
 const testimonials = [
   {
-    quote: "Optimus transformed our deployment pipeline. What used to take hours now happens in seconds.",
-    author: "Sarah Chen",
-    role: "CTO",
-    company: "Meridian Labs",
-    metric: "10x faster deployments",
+    quote: "Rynetic Systems engineered our core ledger pipeline. What used to take hours now happens in sub-milliseconds with robust consistency.",
+    author: "Sarah Mitchell",
+    role: "Chief Technology Officer",
+    company: "Apex Capital",
+    metric: "15,000 transactions/sec",
   },
   {
-    quote: "The developer experience is unmatched. Our team's productivity has never been higher.",
-    author: "Marcus Webb",
-    role: "Engineering Lead",
-    company: "Flux Systems",
-    metric: "40% more features shipped",
+    quote: "Their AI engineering team helped us integrate medical imaging models while meeting HIPAA compliance. The tool is fast, secure, and intuitive.",
+    author: "David Vance",
+    role: "VP of Engineering",
+    company: "Vertex Health",
+    metric: "99.4% Scan Accuracy",
   },
   {
-    quote: "Finally, infrastructure that scales with our ambition. Zero downtime since we switched.",
+    quote: "Rynetic Systems rebuilt our route scheduling application. System processing times dropped by 40% and our operational costs decreased significantly.",
+    author: "Marcus Chen",
+    role: "Director of Operations",
+    company: "Nova Logistics",
+    metric: "40% cost reduction",
+  },
+  {
+    quote: "Finally, infrastructure that scales with our ambition. Zero downtime since we switched our cloud architecture to their Kubernetes setups.",
     author: "Elena Rodriguez",
     role: "VP Engineering",
     company: "Beacon AI",
-    metric: "99.99% uptime",
-  },
-  {
-    quote: "The integrations are seamless. We connected our entire stack in a single afternoon.",
-    author: "James Liu",
-    role: "Founder",
-    company: "Prism Analytics",
-    metric: "50+ integrations used",
+    metric: "99.99% system SLA",
   },
 ];
 
@@ -100,7 +100,7 @@ export function TestimonialsSection() {
           {/* Metric Highlight */}
           <div className="lg:col-span-4 flex flex-col justify-center">
             <div
-              className={`p-8 border border-foreground/10 transition-all duration-300 ${
+              className={`p-8 border border-foreground/10 transition-all duration-300 bg-background ${
                 isAnimating ? "opacity-0 scale-95" : "opacity-100 scale-100"
               }`}
             >
@@ -148,7 +148,7 @@ export function TestimonialsSection() {
         <div className="flex gap-16 items-center marquee">
           {[...Array(2)].map((_, setIdx) => (
             <div key={setIdx} className="flex gap-16 items-center shrink-0">
-              {["Meridian Labs", "Flux Systems", "Beacon AI", "Prism Analytics", "Nova Tech", "Quantum Corp", "Atlas Digital", "Vertex Labs"].map(
+              {["Apex Capital", "Vertex Health", "Nova Logistics", "Beacon AI", "Nova Tech", "Quantum Corp", "Atlas Digital", "Vertex Labs"].map(
                 (company) => (
                   <span
                     key={`${setIdx}-${company}`}

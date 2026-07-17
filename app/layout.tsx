@@ -21,8 +21,8 @@ const jetbrainsMono = JetBrains_Mono({
 });
 
 export const metadata: Metadata = {
-  title: 'Optimus - Platform to Create',
-  description: 'The creative platform for teams who ship. Build, deploy, and scale with unprecedented velocity.',
+  title: 'Rynetic Systems | Engineering the Future',
+  description: 'Rynetic Systems builds modern software, AI solutions, enterprise platforms, and cloud-native applications engineered for performance, security, and long-term scalability.',
   generator: 'v0.app',
 }
 

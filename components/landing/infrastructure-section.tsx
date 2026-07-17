@@ -36,7 +36,7 @@ export function InfrastructureSection() {
   }, []);
 
   return (
-    <section ref={sectionRef} className="relative py-24 lg:py-32 overflow-hidden">
+    <section id="industries" ref={sectionRef} className="relative py-24 lg:py-32 overflow-hidden border-t border-foreground/10">
       <div className="max-w-[1400px] mx-auto px-6 lg:px-12">
         <div className="grid lg:grid-cols-2 gap-16 lg:gap-24 items-center">
           {/* Left: Content */}
@@ -50,28 +50,27 @@ export function InfrastructureSection() {
               Infrastructure
             </span>
             <h2 className="text-4xl lg:text-6xl font-display tracking-tight mb-8">
-              Global by
+              Global standards.
               <br />
-              default.
+              Local latency.
             </h2>
             <p className="text-xl text-muted-foreground leading-relaxed mb-12">
-              Deploy once, run everywhere. Our edge network spans 17 data centers 
-              across 6 continents, delivering sub-50ms latency to 99% of the world.
+              Deploy once, run everywhere. Our software systems and AI microservices are built on distributed cloud structures, delivering fast response rates to users anywhere in the world.
             </p>
 
             {/* Stats */}
             <div className="grid grid-cols-3 gap-8">
               <div>
-                <div className="text-4xl lg:text-5xl font-display mb-2">17</div>
-                <div className="text-sm text-muted-foreground">Data centers</div>
+                <div className="text-4xl lg:text-5xl font-display mb-2">95%+</div>
+                <div className="text-sm text-muted-foreground">Test coverage</div>
               </div>
               <div>
                 <div className="text-4xl lg:text-5xl font-display mb-2">99.99%</div>
-                <div className="text-sm text-muted-foreground">Uptime SLA</div>
+                <div className="text-sm text-muted-foreground">System SLA</div>
               </div>
               <div>
                 <div className="text-4xl lg:text-5xl font-display mb-2">&lt;50ms</div>
-                <div className="text-sm text-muted-foreground">Global latency</div>
+                <div className="text-sm text-muted-foreground">API latency</div>
               </div>
             </div>
           </div>
@@ -79,13 +78,13 @@ export function InfrastructureSection() {
           {/* Right: Location list */}
           <div
             className={`transition-all duration-700 delay-200 ${
-              isVisible ? "opacity-100 translate-x-0" : "opacity-0 translate-x-8"
+              isVisible ? "opacity-100 translate-x-0" : "opacity-0 translate-y-8"
             }`}
           >
-            <div className="border border-foreground/10">
+            <div className="border border-foreground/10 bg-background">
               {/* Header */}
               <div className="px-6 py-4 border-b border-foreground/10 flex items-center justify-between">
-                <span className="text-sm font-mono text-muted-foreground">Edge Network</span>
+                <span className="text-sm font-mono text-muted-foreground">Edge Network Node Status</span>
                 <span className="flex items-center gap-2 text-xs font-mono text-green-600">
                   <span className="w-2 h-2 rounded-full bg-green-500 animate-pulse" />
                   All operational

@@ -1,31 +1,63 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
+import { Button } from "@/components/ui/button";
+import { ArrowRight } from "lucide-react";
 
 const features = [
   {
     number: "01",
-    title: "Instant Deployment",
-    description: "Push to production in seconds. Our edge network ensures your applications load instantly, anywhere in the world.",
+    title: "Custom Software",
+    description: "Bespoke architectures, backends, databases, and microservices engineered for business logic processing.",
+    benefits: ["Distributed ledger pipelines", "Database locking prevention", "Stateless, modular codebases"],
+    technologies: ["Rust", "Go", "TypeScript", "PostgreSQL"],
+    cta: "Architect Your System",
     visual: "deploy",
   },
   {
     number: "02",
-    title: "AI-Native Workflows",
-    description: "Build intelligent applications with built-in AI capabilities. From inference to training, everything scales automatically.",
+    title: "AI Solutions",
+    description: "Secure LLM integration pipelines, custom agent ecosystems, RAG loops, and computerized vision scanners.",
+    benefits: ["Workflow autocompletion", "High validation rates", "HIPAA-compliant patient data"],
+    technologies: ["PyTorch", "Python", "Hugging Face", "LangChain"],
+    cta: "Deploy AI Models",
     visual: "ai",
   },
   {
     number: "03",
-    title: "Real-time Collaboration",
-    description: "Work together seamlessly. Live preview, instant feedback, and version control that actually makes sense.",
+    title: "Web Development",
+    description: "High-performance web apps, administrative portals, and SaaS setups with optimized bundle sizes.",
+    benefits: ["Static generation options", "Fast loading performance", "Responsive mobile layouts"],
+    technologies: ["React", "Next.js", "TypeScript", "Tailwind"],
+    cta: "Launch Web Portal",
     visual: "collab",
   },
   {
     number: "04",
-    title: "Enterprise Security",
-    description: "Bank-grade encryption, SOC 2 compliance, and granular access controls. Your data stays yours.",
+    title: "Mobile Apps",
+    description: "Cross-platform and native mobile software solutions targeting optimized user experiences.",
+    benefits: ["Unified codebase frameworks", "Sub-second load metrics", "Seamless store integrations"],
+    technologies: ["React Native", "TypeScript", "FastAPI", "MongoDB"],
+    cta: "Build Mobile App",
+    visual: "deploy",
+  },
+  {
+    number: "05",
+    title: "Cloud & DevOps",
+    description: "Infrastructure-as-Code setups, automated CI/CD pipelines, and active systems monitoring telemetry.",
+    benefits: ["Deploy tracking automation", "Sub-50ms global latency", "Containerization systems"],
+    technologies: ["AWS", "Terraform", "Kubernetes", "Docker"],
+    cta: "Scale Infrastructure",
     visual: "security",
+  },
+  {
+    number: "06",
+    title: "UI/UX Design",
+    description: "Detailed user-centric wireframes, user testing, and high-fidelity product layouts.",
+    benefits: ["Gutenberg scanning alignment", "Low cognitive load", "Clean visual structures"],
+    technologies: ["Figma", "Tailwind CSS", "Framer Motion", "GSAP"],
+    cta: "Design Interface",
+    visual: "collab",
   },
 ];
 
@@ -282,18 +314,52 @@ function FeatureCard({ feature, index }: { feature: typeof features[0]; index: n
         </div>
         
         {/* Content */}
-        <div className="flex-1 grid lg:grid-cols-2 gap-8 items-center">
-          <div>
-            <h3 className="text-3xl lg:text-4xl font-display mb-4 group-hover:translate-x-2 transition-transform duration-500">
-              {feature.title}
-            </h3>
-            <p className="text-lg text-muted-foreground leading-relaxed">
-              {feature.description}
-            </p>
+        <div className="flex-1 grid lg:grid-cols-2 gap-8 items-start">
+          <div className="flex flex-col h-full justify-between">
+            <div>
+              <h3 className="text-3xl lg:text-4xl font-display mb-4 group-hover:translate-x-2 transition-transform duration-500">
+                {feature.title}
+              </h3>
+              <p className="text-lg text-muted-foreground leading-relaxed mb-6">
+                {feature.description}
+              </p>
+              
+              {/* Benefits */}
+              <div className="mb-6">
+                <h4 className="text-xs font-mono text-foreground/50 uppercase tracking-widest mb-3">Key Solutions</h4>
+                <ul className="space-y-2">
+                  {feature.benefits.map((benefit, bIdx) => (
+                    <li key={bIdx} className="text-sm text-muted-foreground flex items-center gap-2">
+                      <span className="w-1.5 h-1.5 bg-foreground/20 rounded-full" />
+                      {benefit}
+                    </li>
+                  ))}
+                </ul>
+              </div>
+
+              {/* Technologies */}
+              <div className="mb-8">
+                <h4 className="text-xs font-mono text-foreground/50 uppercase tracking-widest mb-3">Technology Stack</h4>
+                <div className="flex flex-wrap gap-2">
+                  {feature.technologies.map((tech, tIdx) => (
+                    <span key={tIdx} className="text-xs font-mono bg-foreground/5 text-muted-foreground px-2.5 py-1 border border-foreground/5 rounded-md">
+                      {tech}
+                    </span>
+                  ))}
+                </div>
+              </div>
+            </div>
+
+            <Button asChild size="sm" className="w-fit bg-foreground hover:bg-foreground/90 text-background rounded-full group mt-2">
+              <a href="#contact">
+                {feature.cta}
+                <ArrowRight className="w-3.5 h-3.5 ml-2 transition-transform group-hover:translate-x-1" />
+              </a>
+            </Button>
           </div>
           
           {/* Visual */}
-          <div className="flex justify-center lg:justify-end">
+          <div className="flex justify-center lg:justify-end lg:sticky lg:top-40 self-start">
             <div className="w-48 h-40 text-foreground">
               <AnimatedVisual type={feature.visual} />
             </div>
@@ -338,9 +404,9 @@ export function FeaturesSection() {
               isVisible ? "opacity-100 translate-y-0" : "opacity-0 translate-y-4"
             }`}
           >
-            Everything you need.
+            Core Agency Services.
             <br />
-            <span className="text-muted-foreground">Nothing you don&apos;t.</span>
+            <span className="text-muted-foreground">Engineered for performance and scale.</span>
           </h2>
         </div>
 

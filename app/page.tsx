@@ -1,7 +1,9 @@
 import { Navigation } from "@/components/landing/navigation";
 import { HeroSection } from "@/components/landing/hero-section";
+import { AboutSection } from "@/components/landing/about-section";
 import { FeaturesSection } from "@/components/landing/features-section";
 import { HowItWorksSection } from "@/components/landing/how-it-works-section";
+import { PortfolioSection } from "@/components/landing/portfolio-section";
 import { InfrastructureSection } from "@/components/landing/infrastructure-section";
 import { MetricsSection } from "@/components/landing/metrics-section";
 import { IntegrationsSection } from "@/components/landing/integrations-section";
@@ -17,8 +19,10 @@ export default function Home() {
     <main className="relative min-h-screen overflow-x-hidden noise-overlay">
       <Navigation />
       <HeroSection />
+      <AboutSection />
       <FeaturesSection />
       <HowItWorksSection />
+      <PortfolioSection />
       <InfrastructureSection />
       <MetricsSection />
       <IntegrationsSection />
