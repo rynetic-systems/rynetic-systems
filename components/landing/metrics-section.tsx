@@ -46,7 +46,7 @@ function AnimatedCounter({ end, suffix = "", prefix = "" }: { end: number; suffi
 
 const metrics = [
   { 
-    value: 42, 
+    value: 4, 
     suffix: "+", 
     prefix: "",
     label: "Projects Delivered",

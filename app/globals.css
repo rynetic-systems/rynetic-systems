@@ -37,6 +37,10 @@
   --sidebar-accent-foreground: oklch(0.205 0 0);
   --sidebar-border: oklch(0.922 0 0);
   --sidebar-ring: oklch(0.708 0 0);
+  /* Scrollbar colors (default) */
+  --scroll-thumb: rgba(0,0,0,0.06);
+  --scroll-thumb-hover: rgba(0,0,0,0.12);
+  --scroll-track: transparent;
 }
 
 @theme inline {
@@ -90,6 +94,34 @@
   }
   html {
     scroll-behavior: smooth;
+  }
+
+  /* Global custom scrollbars to better match the background */
+  html {
+    scrollbar-width: thin;
+    scrollbar-color: var(--scroll-thumb) var(--scroll-track);
+  }
+
+  /* WebKit browsers */
+  *::-webkit-scrollbar {
+    width: 10px;
+    height: 10px;
+  }
+
+  *::-webkit-scrollbar-track {
+    background: var(--scroll-track);
+  }
+
+  *::-webkit-scrollbar-thumb {
+    background-color: var(--scroll-thumb);
+    border-radius: 999px;
+    border: 3px solid transparent;
+    background-clip: padding-box;
+    transition: background-color 150ms ease;
+  }
+
+  *::-webkit-scrollbar-thumb:hover {
+    background-color: var(--scroll-thumb-hover);
   }
 }
 

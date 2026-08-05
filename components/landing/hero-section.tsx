@@ -62,10 +62,10 @@ export function HeroSection() {
             isVisible ? "opacity-100 translate-y-0" : "opacity-0 translate-y-4"
           }`}
         >
-          <span className="inline-flex items-center gap-3 text-sm font-mono text-muted-foreground">
+          {/* <span className="inline-flex items-center gap-3 text-sm font-mono text-muted-foreground">
             <span className="w-8 h-px bg-foreground/30" />
             SYSTEM STATUS: ACTIVE // RYNETIC_R&D_LAB
-          </span>
+          </span> */}
         </div>
         
         {/* Main headline */}
@@ -141,7 +141,7 @@ export function HeroSection() {
       </div>
       
       {/* Stats marquee - full width outside container */}
-      <div 
+      {/* <div 
         className={`absolute bottom-24 left-0 right-0 transition-all duration-700 delay-500 ${
           isVisible ? "opacity-100" : "opacity-0"
         }`}
@@ -166,7 +166,7 @@ export function HeroSection() {
             </div>
           ))}
         </div>
-      </div>
+      </div> */}
       
     </section>
   );
