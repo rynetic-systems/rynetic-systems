@@ -6,6 +6,7 @@ type Phase = "logo" | "name" | "moving" | "done";
 
 export function InitialLoader() {
   const [phase, setPhase] = useState<Phase>("logo");
+  const [scales, setScales] = useState({ logo: 2.5, name: 2.1 });
   const [flightStyle, setFlightStyle] = useState<{
     dx: number;
     dy: number;
@@ -14,6 +15,12 @@ export function InitialLoader() {
   const lockupRef = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
+    const vw = window.innerWidth;
+    if (vw < 640) {
+      const mobileNameScale = Math.max(0.85, Math.min(1.45, (vw - 48) / 204));
+      setScales({ logo: 1.8, name: mobileNameScale });
+    }
+
     const mediaQuery = window.matchMedia("(prefers-reduced-motion: reduce)");
     if (mediaQuery.matches) {
       window.dispatchEvent(new Event("rynetic:intro-done"));
@@ -67,11 +74,11 @@ export function InitialLoader() {
 
   if (phase === "done") return null;
 
-  let transform = "translate3d(41.5%, 0, 0) scale(2.5)";
+  let transform = `translate3d(41.5%, 0, 0) scale(${scales.logo})`;
   let clipPath = "inset(0 83.2% 0 0)";
 
   if (phase === "name") {
-    transform = "translate3d(0, 0, 0) scale(2.1)";
+    transform = `translate3d(0, 0, 0) scale(${scales.name})`;
     clipPath = "inset(0 0% 0 0)";
   } else if (phase === "moving") {
     clipPath = "inset(0 0% 0 0)";
