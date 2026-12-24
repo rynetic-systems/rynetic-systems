@@ -110,7 +110,7 @@ export function PricingSection() {
                 {plan.price.fixed !== null ? (
                   <div className="flex items-baseline gap-2">
                     <span className="font-display text-5xl lg:text-6xl text-foreground">
-                      ${plan.price.fixed.toLocaleString()}
+                      ₹{plan.price.fixed.toLocaleString("en-IN")}
                     </span>
                     <span className="text-muted-foreground">/fixed scope</span>
                   </div>

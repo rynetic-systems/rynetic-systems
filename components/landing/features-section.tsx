@@ -117,11 +117,13 @@ function AIVisual() {
   const orbits = [0, 1, 2, 3, 4, 5].map((i) => {
     const angle = (i * 60) * (Math.PI / 180);
     const radius = 50;
+    const x = Number((100 + Math.cos(angle) * radius).toFixed(2));
+    const y = Number((80 + Math.sin(angle) * radius).toFixed(2));
     return {
-      x2: 100 + Math.cos(angle) * radius,
-      y2: 80 + Math.sin(angle) * radius,
-      cx: 100 + Math.cos(angle) * radius,
-      cy: 80 + Math.sin(angle) * radius,
+      x2: x,
+      y2: y,
+      cx: x,
+      cy: y,
     };
   });
 

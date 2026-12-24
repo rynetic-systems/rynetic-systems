@@ -2,15 +2,17 @@ import { Navigation } from "@/components/landing/navigation";
 import { HeroSection } from "@/components/landing/hero-section";
 import { AboutSection } from "@/components/landing/about-section";
 import { FeaturesSection } from "@/components/landing/features-section";
+import { SolutionsSection } from "@/components/landing/solutions-section";
 import { HowItWorksSection } from "@/components/landing/how-it-works-section";
 import { PortfolioSection } from "@/components/landing/portfolio-section";
-import { InfrastructureSection } from "@/components/landing/infrastructure-section";
+import { IndustriesSection } from "@/components/landing/industries-section";
 import { MetricsSection } from "@/components/landing/metrics-section";
 import { IntegrationsSection } from "@/components/landing/integrations-section";
 import { SecuritySection } from "@/components/landing/security-section";
 import { DevelopersSection } from "@/components/landing/developers-section";
 import { TestimonialsSection } from "@/components/landing/testimonials-section";
 import { PricingSection } from "@/components/landing/pricing-section";
+import { BlogSection } from "@/components/landing/blog-section";
 import { CtaSection } from "@/components/landing/cta-section";
 import { FooterSection } from "@/components/landing/footer-section";
 
@@ -21,15 +23,17 @@ export default function Home() {
       <HeroSection />
       <AboutSection />
       <FeaturesSection />
+      {/* <SolutionsSection /> */}
       <HowItWorksSection />
       <PortfolioSection />
-      {/* <InfrastructureSection /> */}
+      {/* <IndustriesSection /> */}
       <MetricsSection />
       <IntegrationsSection />
       <SecuritySection />
       <DevelopersSection />
       <TestimonialsSection />
       <PricingSection />
+      {/* <BlogSection /> */}
       <CtaSection />
       <FooterSection />
     </main>

@@ -75,15 +75,15 @@ export function CtaSection() {
                 <div className="grid sm:grid-cols-3 gap-6 py-6 border-y border-foreground/10 text-sm">
                   <div className="flex items-center gap-3 text-muted-foreground">
                     <Mail className="w-4 h-4 text-foreground" />
-                    <span>engineering@rynetic.com</span>
+                    <span>arewealilcompany@gmail.com</span>
                   </div>
                   <div className="flex items-center gap-3 text-muted-foreground">
                     <Phone className="w-4 h-4 text-foreground" />
-                    <span>+1 (555) 019-2831</span>
+                    <span>+91 7219399721</span>
                   </div>
                   <div className="flex items-center gap-3 text-muted-foreground">
                     <MapPin className="w-4 h-4 text-foreground" />
-                    <span>San Francisco, CA</span>
+                    <span>Nagpur, Maharashtra</span>
                   </div>
                 </div>
 
@@ -147,13 +147,13 @@ export function CtaSection() {
                         <ArrowRight className="w-4 h-4 ml-2 transition-transform group-hover:translate-x-1" />
                       </Button>
                       
-                      <div className="flex gap-4 text-xs font-mono text-muted-foreground">
+                      {/* <div className="flex gap-4 text-xs font-mono text-muted-foreground">
                         <a href="https://linkedin.com" target="_blank" rel="noreferrer" className="hover:text-foreground">LinkedIn</a>
                         <span>/</span>
                         <a href="https://github.com" target="_blank" rel="noreferrer" className="hover:text-foreground">GitHub</a>
                         <span>/</span>
                         <a href="https://instagram.com" target="_blank" rel="noreferrer" className="hover:text-foreground">Instagram</a>
-                      </div>
+                      </div> */}
                     </div>
                   </form>
                 )}

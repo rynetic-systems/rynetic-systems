@@ -6,14 +6,14 @@ import { Menu, X } from "lucide-react";
 
 const navLinks = [
   { name: "Services", href: "#features" },
-  { name: "Solutions", href: "#how-it-works" },
+  // { name: "Solutions", href: "#solutions" },
   { name: "Portfolio", href: "#portfolio" },
   { name: "Process", href: "#how-it-works" },
   { name: "Technologies", href: "#technologies" },
-  { name: "Industries", href: "#industries" },
+  // { name: "Industries", href: "#industries" },
   { name: "Pricing", href: "#pricing" },
   { name: "About", href: "#about" },
-  { name: "Blog", href: "#blog" },
+  // { name: "Blog", href: "#blog" },
 ];
 
 export function Navigation() {
