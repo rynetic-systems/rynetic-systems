@@ -27,8 +27,8 @@ export const metadata: Metadata = {
   generator: 'v0.app',
   icons: {
     icon: [
-      { url: '/favicon.ico', sizes: '16x16 32x32 48x48' },
       { url: '/ry/icons/favicon.svg', type: 'image/svg+xml' },
+      { url: '/ry/logos/mark-light-128.png', sizes: '128x128', type: 'image/png' },
     ],
     apple: '/ry/icons/icon-180.png',
   },
