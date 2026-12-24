@@ -3,6 +3,7 @@
 import { useState, useEffect } from "react";
 import { Button } from "@/components/ui/button";
 import { Menu, X } from "lucide-react";
+import { Brand } from "@/components/brand";
 
 const navLinks = [
   { name: "Services", href: "#features" },
@@ -19,13 +20,21 @@ const navLinks = [
 export function Navigation() {
   const [isScrolled, setIsScrolled] = useState(false);
   const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
+  const [introDone, setIntroDone] = useState(false);
 
   useEffect(() => {
     const handleScroll = () => {
       setIsScrolled(window.scrollY > 20);
     };
+    const handleIntroDone = () => setIntroDone(true);
     window.addEventListener("scroll", handleScroll);
-    return () => window.removeEventListener("scroll", handleScroll);
+    window.addEventListener("rynetic:intro-done", handleIntroDone);
+    const fallback = setTimeout(() => setIntroDone(true), 2300);
+    return () => {
+      window.removeEventListener("scroll", handleScroll);
+      window.removeEventListener("rynetic:intro-done", handleIntroDone);
+      clearTimeout(fallback);
+    };
   }, []);
 
   return (
@@ -49,9 +58,17 @@ export function Navigation() {
           }`}
         >
           {/* Logo */}
-          <a href="#" className="flex items-center gap-2 group">
-            <span className={`font-display tracking-tight transition-all duration-500 ${isScrolled ? "text-xl" : "text-2xl"}`}>Rynetic Systems</span>
-            <span className={`text-muted-foreground font-mono transition-all duration-500 ${isScrolled ? "text-[10px] mt-0.5" : "text-xs mt-1"}`}>TM</span>
+          <a
+            id="navbar-brand-target"
+            href="#"
+            className={`flex items-center group shrink-0 transition-opacity duration-150 ${
+              introDone ? "opacity-100" : "opacity-0"
+            }`}
+          >
+            <Brand
+              width={isScrolled ? 168 : 204}
+              className="transition-all duration-500"
+            />
           </a>
 
           {/* Desktop Navigation */}

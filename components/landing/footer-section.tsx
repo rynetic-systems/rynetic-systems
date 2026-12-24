@@ -2,6 +2,8 @@
 
 import { ArrowUpRight } from "lucide-react";
 import { AnimatedWave } from "./animated-wave";
+import { Brand } from "@/components/brand";
+import { useTelemetrySocket } from "@/hooks/use-telemetry-socket";
 
 const footerLinks = {
   Services: [
@@ -38,6 +40,7 @@ const socialLinks = [
 ];
 
 export function FooterSection() {
+  const telemetry = useTelemetrySocket();
   return (
     <footer className="relative border-t border-foreground/10">
       {/* Animated wave background */}
@@ -51,9 +54,8 @@ export function FooterSection() {
           <div className="grid grid-cols-2 md:grid-cols-6 gap-12 lg:gap-8">
             {/* Brand Column */}
             <div className="col-span-2">
-              <a href="#" className="inline-flex items-center gap-2 mb-6">
-                <span className="text-2xl font-display">Rynetic Systems</span>
-                <span className="text-xs text-muted-foreground font-mono">TM</span>
+              <a href="#" className="inline-flex items-center mb-6">
+                <Brand width={212} />
               </a>
 
               <p className="text-muted-foreground leading-relaxed mb-8 max-w-xs">
@@ -109,8 +111,8 @@ export function FooterSection() {
 
           <div className="flex items-center gap-4 text-sm text-muted-foreground">
             <span className="flex items-center gap-2">
-              <span className="w-2 h-2 rounded-full bg-green-500" />
-              ALL SYSTEMS OPERATIONAL // UPTIME 99.99%
+              <span className={`w-2 h-2 rounded-full ${telemetry.connected ? "bg-green-500" : "bg-green-500/70"}`} />
+              ALL SYSTEMS OPERATIONAL // UPTIME {telemetry.uptime} // {telemetry.latencyMs}ms
             </span>
           </div>
         </div>

@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useState, useRef } from "react";
+import { useTelemetrySocket } from "@/hooks/use-telemetry-socket";
 
 function AnimatedCounter({ end, suffix = "", prefix = "" }: { end: number; suffix?: string; prefix?: string }) {
   const [count, setCount] = useState(0);
@@ -72,15 +73,9 @@ const metrics = [
 ];
 
 export function MetricsSection() {
-  const [time, setTime] = useState<string | null>(null);
+  const telemetry = useTelemetrySocket();
   const [isVisible, setIsVisible] = useState(false);
   const sectionRef = useRef<HTMLElement>(null);
-
-  useEffect(() => {
-    setTime(new Date().toLocaleTimeString());
-    const interval = setInterval(() => setTime(new Date().toLocaleTimeString()), 1000);
-    return () => clearInterval(interval);
-  }, []);
 
   useEffect(() => {
     const observer = new IntersectionObserver(
@@ -116,11 +111,13 @@ export function MetricsSection() {
           </div>
           <div className="flex items-center gap-4 font-mono text-sm text-muted-foreground">
             <span className="flex items-center gap-2">
-              <span className="w-2 h-2 rounded-full bg-green-500 animate-pulse" />
-              Live Ops Status
+              <span className={`w-2 h-2 rounded-full animate-pulse ${telemetry.connected ? "bg-green-500" : "bg-amber-500"}`} />
+              {telemetry.connected ? "WS Live" : "Live Ops Status"}
             </span>
             <span className="text-foreground/30">|</span>
-            <span>{time || "00:00:00"}</span>
+            <span>{telemetry.latencyMs}ms</span>
+            <span className="text-foreground/30">|</span>
+            <span>{telemetry.timestamp || "00:00:00"}</span>
           </div>
         </div>
         
