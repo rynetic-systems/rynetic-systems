@@ -7,7 +7,7 @@ import { Brand } from "@/components/brand";
 import { AdminLogin } from "@/components/admin/admin-login";
 import { ClientDetail } from "@/components/admin/client-detail";
 import { Button } from "@/components/ui/button";
-import { apiFetch, formatINR } from "@/lib/admin-api";
+import { apiFetch, formatINR, setAuthToken } from "@/lib/admin-api";
 
 const PROJECT_TYPE_OPTIONS = ["WEB", "APP", "AI"] as const;
 const STATUS_FILTERS = [
@@ -75,7 +75,8 @@ export default function AdminPage() {
   }, [admin, loadDashboard]);
 
   const handleLogout = async () => {
-    await apiFetch("/auth/logout", { method: "POST" });
+    await apiFetch("/auth/logout", { method: "POST" }).catch(() => {});
+    setAuthToken(null);
     setAdmin(null);
     setSelectedClient(null);
   };

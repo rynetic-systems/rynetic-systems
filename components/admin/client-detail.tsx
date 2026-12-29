@@ -12,7 +12,7 @@ import {
   Wrench,
 } from "lucide-react";
 import { Button } from "@/components/ui/button";
-import { apiFetch, formatINR, getDownloadUrl } from "@/lib/admin-api";
+import { apiFetch, downloadAuthenticatedFile, formatINR } from "@/lib/admin-api";
 
 interface ClientDetailProps {
   client: any;
@@ -601,22 +601,30 @@ export function ClientDetail({ client, onRefresh }: ClientDetailProps) {
                     </div>
 
                     <div className="flex flex-wrap items-center gap-2">
-                      <a
-                        href={getDownloadUrl(`/clients/quotations/${q.id}/pdf`)}
-                        target="_blank"
-                        rel="noreferrer"
+                      <button
+                        type="button"
+                        onClick={() =>
+                          downloadAuthenticatedFile(
+                            `/clients/quotations/${q.id}/pdf`,
+                            `${q.quote_number}-acceptance.pdf`
+                          )
+                        }
                         className="inline-flex items-center gap-1.5 text-xs font-mono px-3 py-2 border border-foreground/20 hover:border-foreground rounded-full"
                       >
                         <Download className="w-3.5 h-3.5" /> PDF
-                      </a>
-                      <a
-                        href={getDownloadUrl(`/clients/quotations/${q.id}/docx`)}
-                        target="_blank"
-                        rel="noreferrer"
+                      </button>
+                      <button
+                        type="button"
+                        onClick={() =>
+                          downloadAuthenticatedFile(
+                            `/clients/quotations/${q.id}/docx`,
+                            `${q.quote_number}-acceptance.docx`
+                          )
+                        }
                         className="inline-flex items-center gap-1.5 text-xs font-mono px-3 py-2 border border-foreground/20 hover:border-foreground rounded-full"
                       >
                         <Download className="w-3.5 h-3.5" /> Word (.docx)
-                      </a>
+                      </button>
                       <Button
                         type="button"
                         size="sm"
@@ -683,22 +691,30 @@ export function ClientDetail({ client, onRefresh }: ClientDetailProps) {
                 Installment Schedule &amp; Payment History
               </div>
               <div className="flex gap-2">
-                <a
-                  href={getDownloadUrl(`/clients/${client.id}/installments/pdf`)}
-                  target="_blank"
-                  rel="noreferrer"
+                <button
+                  type="button"
+                  onClick={() =>
+                    downloadAuthenticatedFile(
+                      `/clients/${client.id}/installments/pdf`,
+                      `${client.client_code}-installments.pdf`
+                    )
+                  }
                   className="inline-flex items-center gap-1.5 text-xs font-mono px-3 py-2 border border-foreground/20 hover:border-foreground rounded-full"
                 >
                   <Download className="w-3.5 h-3.5" /> History PDF
-                </a>
-                <a
-                  href={getDownloadUrl(`/clients/${client.id}/installments/docx`)}
-                  target="_blank"
-                  rel="noreferrer"
+                </button>
+                <button
+                  type="button"
+                  onClick={() =>
+                    downloadAuthenticatedFile(
+                      `/clients/${client.id}/installments/docx`,
+                      `${client.client_code}-installments.docx`
+                    )
+                  }
                   className="inline-flex items-center gap-1.5 text-xs font-mono px-3 py-2 border border-foreground/20 hover:border-foreground rounded-full"
                 >
                   <Download className="w-3.5 h-3.5" /> History Word (.docx)
-                </a>
+                </button>
               </div>
             </div>
 

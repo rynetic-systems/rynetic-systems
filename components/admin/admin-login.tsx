@@ -4,7 +4,7 @@ import { useState } from "react";
 import { ArrowRight, Lock } from "lucide-react";
 import { Brand } from "@/components/brand";
 import { Button } from "@/components/ui/button";
-import { apiFetch } from "@/lib/admin-api";
+import { apiFetch, setAuthToken } from "@/lib/admin-api";
 
 interface AdminLoginProps {
   onSuccess: (admin: { id: string; email: string; name: string }) => void;
@@ -21,13 +21,19 @@ export function AdminLogin({ onSuccess }: AdminLoginProps) {
     setError(null);
     setLoading(true);
     try {
-      const data = await apiFetch<{ admin: { id: string; email: string; name: string } }>(
+      const data = await apiFetch<{
+        admin: { id: string; email: string; name: string };
+        accessToken?: string;
+      }>(
         "/auth/login",
         {
           method: "POST",
           body: JSON.stringify({ email, password }),
         }
       );
+      if (data.accessToken) {
+        setAuthToken(data.accessToken);
+      }
       onSuccess(data.admin);
     } catch (err: any) {
       setError(err?.message || "Invalid credentials");

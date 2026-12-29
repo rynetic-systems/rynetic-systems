@@ -30,7 +30,10 @@ export class AuthController {
       req.ip
     );
 
-    const isSecure = process.env.COOKIE_SECURE === "true";
+    const isSecure =
+      process.env.COOKIE_SECURE === "true" ||
+      req.secure ||
+      req.headers["x-forwarded-proto"] === "https";
     const sameSite = isSecure ? ("none" as const) : ("lax" as const);
     const maxAge = 7 * 24 * 60 * 60 * 1000;
 
@@ -52,6 +55,7 @@ export class AuthController {
 
     return {
       admin: result.admin,
+      accessToken: result.accessToken,
       expiresAt: result.expiresAt,
     };
   }
@@ -62,7 +66,10 @@ export class AuthController {
     const sessionToken = req.cookies?.rynetic_session_token;
     await this.authService.logout(sessionToken);
 
-    const isSecure = process.env.COOKIE_SECURE === "true";
+    const isSecure =
+      process.env.COOKIE_SECURE === "true" ||
+      req.secure ||
+      req.headers["x-forwarded-proto"] === "https";
     const sameSite = isSecure ? ("none" as const) : ("lax" as const);
 
     res.clearCookie("rynetic_access_token", { path: "/", sameSite, secure: isSecure });
