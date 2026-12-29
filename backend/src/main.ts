@@ -1,8 +1,11 @@
 import "dotenv/config";
 import "reflect-metadata";
+import * as dns from "node:dns";
 import { NestFactory } from "@nestjs/core";
 import cookieParser from "cookie-parser";
 import { AppModule } from "./app.module";
+
+dns.setDefaultResultOrder("ipv4first");
 
 async function bootstrap() {
   const app = await NestFactory.create(AppModule);
