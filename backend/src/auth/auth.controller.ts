@@ -31,11 +31,12 @@ export class AuthController {
     );
 
     const isSecure = process.env.COOKIE_SECURE === "true";
+    const sameSite = isSecure ? ("none" as const) : ("lax" as const);
     const maxAge = 7 * 24 * 60 * 60 * 1000;
 
     res.cookie("rynetic_access_token", result.accessToken, {
       httpOnly: true,
-      sameSite: "lax",
+      sameSite,
       secure: isSecure,
       path: "/",
       maxAge,
@@ -43,7 +44,7 @@ export class AuthController {
 
     res.cookie("rynetic_session_token", result.sessionToken, {
       httpOnly: true,
-      sameSite: "lax",
+      sameSite,
       secure: isSecure,
       path: "/",
       maxAge,
@@ -61,8 +62,11 @@ export class AuthController {
     const sessionToken = req.cookies?.rynetic_session_token;
     await this.authService.logout(sessionToken);
 
-    res.clearCookie("rynetic_access_token", { path: "/" });
-    res.clearCookie("rynetic_session_token", { path: "/" });
+    const isSecure = process.env.COOKIE_SECURE === "true";
+    const sameSite = isSecure ? ("none" as const) : ("lax" as const);
+
+    res.clearCookie("rynetic_access_token", { path: "/", sameSite, secure: isSecure });
+    res.clearCookie("rynetic_session_token", { path: "/", sameSite, secure: isSecure });
 
     return { ok: true };
   }
